@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submission Success</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f6f8; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .card { background: #fff; padding: 2rem; border-radius: 10px; max-width: 420px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+    .msg { color: #166534; font-size: 1.25rem; font-weight: 700; margin: 0 0 .75rem; }
+    a { display: inline-block; margin-top: 1rem; color: #2563eb; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="msg">Data submitted successfully</p>
+    {% if doc_id %}
+      <p>Record ID: <code>{{ doc_id }}</code></p>
+    {% endif %}
+    <a href="/">Submit another entry</a>
+  </div>
+</body>
+</html>
