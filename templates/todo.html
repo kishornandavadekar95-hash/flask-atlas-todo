@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>To-Do Form</title>
+</head>
+<body>
+  <h1>Add To-Do Item</h1>
+  <form id="todo-form" method="POST" action="/submittodoitem">
+    <label for="itemName">Item Name</label>
+    <input id="itemName" name="itemName" type="text" required />
+
+    <label for="itemDescription">Item Description</label>
+    <textarea id="itemDescription" name="itemDescription" required></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
