@@ -100,6 +100,22 @@ def submit_form():
         app.logger.error(f"Insert failed: {exc}")
         return jsonify({"success": False, "error": "Failed to save data to MongoDB Atlas."}), 500
 
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    data = request.get_json(silent=True) or request.form
+    item_name = (data.get("itemName") or "").strip()
+    item_description = (data.get("itemDescription") or "").strip()
+
+    if not item_name or not item_description:
+        return jsonify({"error": "itemName and itemDescription are required"}), 400
+
+    doc = {
+        "itemName": item_name,
+        "itemDescription": item_description,
+    }
+    result = todo_collection.insert_one(doc)
+    return jsonify({"status": "saved", "id": str(result.inserted_id)}), 201
+
 
 if __name__ == "__main__":
     app.run(debug=True)
